@@ -81,7 +81,7 @@ class BaseSpider(scrapy.Spider):
                                              self.extract_links_and_article)
                     yield request
 
-    def start_requests(self):
+    async def start(self):
         url = self.get_base_url()
         try:
             logger.debug("starting crawler : %s", url)
